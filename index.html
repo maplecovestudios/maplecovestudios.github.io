@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Maple Cove</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maple Cove is the software studio behind Grovely, Sevvy and Lugwise.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and confident: a small studio's front door
+   IDEA a quiet cove at dusk where each product is a boat moored with its own light
+   PICTURE full-width illustrated cove: layered hills with maple trees, still water, three moored boats named for the products
+   COLOUR deep cove water ground, pale ink, maple red leads, sea teal supports, warm lamp light as accent
+   TYPE Schibsted Grotesk 800 + Inter
+   LAYOUT laptop: nav, title over the sky in the top-left, scene fills the band; phone: title, then a shorter scene, then products stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081012);--ink:light-dark(#0c1416,#eef2f0);--muted:light-dark(#4b5759,#9fb0ae);--line:light-dark(#dde3e2,#1c2a2c);--panel:light-dark(#f3f6f5,#0e1a1c);--maple:light-dark(#c8341a,#ea5233);--sea:light-dark(#1f6f6c,#3fa39d);--lamp:#ffc96b;--sky1:light-dark(#f7d9c4,#0b1a24);--sky2:light-dark(#fbeee4,#12303a);--hill1:light-dark(#c9d6d2,#173038);--hill2:light-dark(#8fa9a3,#11252a);--hill3:light-dark(#3f6660,#0b1a1d);--water:light-dark(#9fc2c0,#0a1c22);--water2:light-dark(#6f9f9c,#071418)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--maple);outline-offset:3px}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.nav{position:absolute;top:0;left:0;right:0;z-index:2;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1 "Schibsted Grotesk",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:22px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.p:hover{background:var(--maple);color:#fff}
+.btn.s{border-color:var(--line);color:var(--ink)}
+.btn.s:hover{border-color:var(--ink)}
+.links .btn{color:var(--bg)}
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-content:start;overflow:hidden;background:var(--sky1)}
+.hero .fig{position:absolute;inset:0}
+.hero .fig svg{width:100%;height:100%;display:block}
+.hero .copy{position:relative;z-index:1;padding-top:calc(env(safe-area-inset-top,0px) + 132px)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;max-width:13ch}
+.hero .lede{margin-top:20px;font-size:clamp(17px,1.5vw,19px);max-width:46ch;color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.band{padding-block:clamp(56px,8vw,112px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.head h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.head p{color:var(--muted);font-size:17px;max-width:52ch}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.card .art{height:200px;position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:28px;font-weight:800}
+.tag{font-size:14px;color:var(--muted)}
+.card p.d{font-size:16px}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.card li{margin-block:3px}
+.card .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--sea)}
+.status.soon i{background:var(--lamp)}
+.card .foot a{font-weight:600;font-size:15px;text-decoration:none;color:var(--maple)}
+.card .foot a:hover{text-decoration:underline}
+.how{background:var(--panel);border-block:1px solid var(--line)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ways h3{font-size:22px;font-weight:700;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.ways h3 svg{width:28px;height:28px;flex:none}
+.ways p{color:var(--muted)}
+.close{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.close h2{font-size:clamp(32px,4vw,52px);font-weight:800;max-width:16ch}
+.close p{color:var(--muted);margin-top:16px;font-size:17px;max-width:48ch}
+.contact{border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.contact .mail{font:700 clamp(20px,2.2vw,26px)/1.2 "Schibsted Grotesk",sans-serif;overflow-wrap:anywhere;text-decoration:none}
+.contact .mail:hover{color:var(--maple)}
+.contact small{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 10px;font-size:14px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .legal{grid-column:1/-1;color:var(--muted);font-size:14px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.prods{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}.card .art{height:auto;min-height:220px}.ways{grid-template-columns:minmax(0,1fr);gap:28px}.head,.close{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .about{grid-column:1/-1}}
+@media(max-width:600px){.links a:not(.btn){display:none}.hero{min-height:760px}.hero .copy{padding-top:calc(env(safe-area-inset-top,0px) + 100px)}.card{display:flex}.card .art{height:170px;min-height:0}footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.lamp{animation:glow 4s ease-in-out infinite alternate}.boat{animation:bob 6s ease-in-out infinite alternate}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(3px)}}
+</style>
+</head><body>
+
+<header class="nav g"><div class="in">
+  <a class="brand" href="#top" aria-label="Maple Cove home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--maple)" d="M16 2l2.6 6.2 4-2.4-1 6 5.6-1.6-2.2 4.4 4 1.6-6.6 4.4 1 3.2-6.2-1.4L16 30l-1.2-8.6-6.2 1.4 1-3.2L3 15.2l4-1.6-2.2-4.4 5.6 1.6-1-6 4 2.4z"/></svg>Maple Cove</a>
+  <nav class="links" aria-label="Main"><a href="#products">Products</a><a href="#how">How we work</a><a class="btn p" href="#contact">Get in touch</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="fig" id="scene" aria-hidden="true"></div>
+  <div class="copy g"><div class="in">
+    <h1>Small software, built with care.</h1>
+    <p class="lede">Maple Cove is an independent software studio. We make focused apps for small businesses and everyday life, and we look after each one for the long run.</p>
+    <div class="cta"><a class="btn p" href="#products">See our products</a><a class="btn s" href="#contact">Work with us</a></div>
+  </div></div>
+</section>
+
+<section class="band g" id="products"><div class="in">
+  <div class="head"><h2>Three products, one harbour.</h2><p>Each product has its own team focus and its own brand. Maple Cove gives them a shared home: design, engineering, privacy standards and support.</p></div>
+  <div class="prods" id="prods"></div>
+</div></section>
+
+<section class="band g how" id="how"><div class="in">
+  <div class="head"><h2>How we work</h2><p>A few rules every Maple Cove product follows, from the first sketch to the hundredth release.</p></div>
+  <div class="ways">
+    <div><h3><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="var(--maple)" stroke-width="2.5"/><circle cx="14" cy="14" r="4" fill="var(--maple)"/></svg>Do one thing well</h3><p>Every app solves one clear problem for one group of people. We say no to features that blur it.</p></div>
+    <div><h3><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="12" width="18" height="13" rx="3" fill="var(--sea)"/><path d="M9 12V9a5 5 0 0110 0v3" fill="none" stroke="var(--sea)" stroke-width="2.5"/></svg>Private by default</h3><p>We collect only what a product needs to work. No ads, no selling data, and local-first wherever it makes sense.</p></div>
+    <div><h3><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 22c4-6 7-6 11 0s7 6 11 0" fill="none" stroke="var(--lamp)" stroke-width="2.5" stroke-linecap="round"/><path d="M3 14c4-6 7-6 11 0s7 6 11 0" fill="none" stroke="var(--lamp)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></svg>Here for the long run</h3><p>We ship small, steady updates and keep our products running. Fair pricing that pays for the work, not tricks.</p></div>
+  </div>
+</div></section>
+
+<section class="band g" id="contact"><div class="in close">
+  <div><h2>Building something together?</h2><p>For partnerships, press, or questions about Grovely, Sevvy or Lugwise, write to us and a person will reply.</p></div>
+  <div class="contact">
+    <a class="mail" href="mailto:hello@maplecovestudios.com">hello@maplecovestudios.com</a>
+    <small>We usually reply within two working days.</small>
+    <div class="cta" style="margin-top:4px"><a class="btn p" href="mailto:hello@maplecovestudios.com">Email us</a><a class="btn s" href="https://github.com/maplecovestudios">GitHub</a></div>
+  </div>
+</div></section>
+
+<footer class="g"><div class="in">
+  <div class="about"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--maple)" d="M16 2l2.6 6.2 4-2.4-1 6 5.6-1.6-2.2 4.4 4 1.6-6.6 4.4 1 3.2-6.2-1.4L16 30l-1.2-8.6-6.2 1.4 1-3.2L3 15.2l4-1.6-2.2-4.4 5.6 1.6-1-6 4 2.4z"/></svg>Maple Cove</a><p style="color:var(--muted);font-size:15px;margin-top:12px;max-width:32ch">An independent software studio and the home of Grovely, Sevvy and Lugwise.</p></div>
+  <div><h4>Products</h4><ul><li><a href="https://www.grovely.co">Grovely</a></li><li><a href="#products">Sevvy</a></li><li><a href="https://lugwise.app">Lugwise</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#how">How we work</a></li><li><a href="#contact">Contact</a></li><li><a href="https://github.com/maplecovestudios">GitHub</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="#contact">Privacy</a></li><li><a href="#contact">Terms</a></li></ul></div>
+  <div class="legal"><span>© <span id="yr">2026</span> Maple Cove. All rights reserved.</span><span>Made in a quiet cove.</span></div>
+</div></footer>
+
+<script>
+{
+const P=[
+ {n:'Grovely',tag:'Growth for small businesses',d:'Grovely turns SEO and AI-search visibility into a clear Day 1, Day 30 and Day 90 action plan for small businesses and the agencies that serve them.',pts:['Search and AI-answer visibility in one dashboard','Step-by-step plans, not just reports','A design library of real small-business websites'],st:'Live',url:'https://www.grovely.co',cta:'Visit grovely.co',art:'grow'},
+ {n:'Sevvy',tag:'GLP-1 shot and pill log for iPhone',d:'A calm tracker for people on GLP-1 medications: log doses, get reminders, track supply and share a clean report with your doctor.',pts:['Free logging, reminders and supply tracking','Local-first with end-to-end encrypted backup','No ads and no dose advice'],st:'Coming soon to the App Store',soon:1,url:'#contact',cta:'Get launch news',art:'pulse'},
+ {n:'Lugwise',tag:'Watches and straps for iPhone',d:'Every watch you own, every strap that fits. Lugwise keeps a collector’s watches, straps and lug sizes in one beautiful app.',pts:['Your whole collection in one place','Know which straps fit which watch','Built for collectors, by collectors'],st:'Coming soon',soon:1,url:'https://lugwise.app',cta:'Visit lugwise.app',art:'watch'}];
+const art={
+ grow:'<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="var(--sea)"/>'+[30,46,40,62,58,84,96,120].map((h,i)=>`<rect x="${34+i*30}" y="${170-h}" width="18" height="${h}" rx="3" fill="#fff" opacity="${.35+i*.08}"/>`).join('')+'<path d="M40 150 C110 140 170 100 270 40" fill="none" stroke="var(--lamp)" stroke-width="4" stroke-linecap="round"/><circle cx="270" cy="40" r="7" fill="var(--lamp)"/></svg>',
+ pulse:'<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="var(--maple)"/><path d="M0 130 C40 130 50 60 90 60 S140 130 180 125 S240 70 300 80 L300 200 L0 200Z" fill="#fff" opacity=".18"/><path d="M0 130 C40 130 50 60 90 60 S140 130 180 125 S240 70 300 80" fill="none" stroke="#fff" stroke-width="4"/>'+[[90,60],[180,125]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="var(--maple)" stroke="#fff" stroke-width="4"/>`).join('')+'</svg>',
+ watch:'<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#121416"/><rect x="128" y="-10" width="44" height="220" rx="8" fill="#2a2e31"/>'+[20,40,160,180].map(y=>`<rect x="136" y="${y}" width="28" height="4" rx="2" fill="#3a3f43"/>`).join('')+'<circle cx="150" cy="100" r="52" fill="#d9dcd8"/><circle cx="150" cy="100" r="44" fill="#0b0c0d"/>'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return`<rect x="148.5" y="${i%3?60:58}" width="3" height="${i%3?6:10}" fill="${i%3?'#9aa':'#7fd6a8'}" transform="rotate(${i*30} 150 100)"/>`}).join('')+'<rect x="148.5" y="70" width="3" height="32" rx="1.5" fill="#7fd6a8" transform="rotate(-40 150 100)"/><rect x="148.5" y="62" width="2" height="40" rx="1" fill="#eef" transform="rotate(70 150 100)"/><circle cx="150" cy="100" r="3" fill="#eef"/><rect x="200" y="94" width="10" height="12" rx="2" fill="#bfc3bf"/></svg>'};
+document.getElementById('prods').innerHTML=P.map(p=>`<article class="card"><div class="art">${art[p.art]}</div><div class="body"><h3>${p.n}</h3><div class="tag">${p.tag}</div><p class="d">${p.d}</p><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="foot"><span class="status${p.soon?' soon':''}"><i></i>${p.st}</span><a href="${p.url}">${p.cta} →</a></div></div></article>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const s=document.getElementById('scene');
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const tree=(x,y,h,c)=>`<path d="M${x} ${y} l0 ${-h*.35}" stroke="var(--hill3)" stroke-width="${Math.max(2,h*.06)}"/><ellipse cx="${x}" cy="${y-h*.6}" rx="${h*.32}" ry="${h*.36}" fill="${c}"/><ellipse cx="${x-h*.1}" cy="${y-h*.7}" rx="${h*.16}" ry="${h*.14}" fill="#fff" opacity=".12"/>`;
+const boat=(x,y,k,name,show)=>`<g class="boat" style="animation-delay:${-k*1.7}s"><path d="M${x-34*k} ${y} h${68*k} l${-10*k} ${14*k} h${-48*k}z" fill="var(--ink)" opacity=".92"/><path d="M${x-2*k} ${y} v${-62*k}" stroke="var(--ink)" stroke-width="${2*k}"/><path d="M${x} ${y-58*k} L${x+28*k} ${y-6*k} H${x}z" fill="var(--bg)" opacity=".9"/><circle class="lamp" cx="${x-2*k}" cy="${y-64*k}" r="${4*k}" fill="var(--lamp)"/><circle class="lamp" cx="${x-2*k}" cy="${y-64*k}" r="${14*k}" fill="var(--lamp)" opacity=".18"/><path d="M${x-26*k} ${y+20*k} h${52*k} M${x-16*k} ${y+28*k} h${32*k}" stroke="var(--lamp)" stroke-width="2" opacity=".35"/>${show?`<text x="${x}" y="${y+50*k}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--water);stroke-width:4px">${name}</text>`:''}</g>`;
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;seed=7;
+ const narrow=W<600,wl=H*(narrow?.86:.74);
+ const hills=(base,amp,n,c)=>{let d=`M0 ${H} L0 ${base}`;for(let i=0;i<=n;i++){const x=W*i/n;d+=` Q${x-W/n/2} ${base-amp*(0.4+r())} ${x} ${base-amp*r()*.5}`}return`<path d="${d} L${W} ${H}Z" fill="${c}"/>`};
+ let t='';const right=narrow?W*.05:W*.46;
+ for(let i=0;i<(narrow?9:16);i++){const x=right+r()*(W-right),h=(narrow?34:52)+r()*(narrow?24:46);t+=tree(x,wl-H*.07-r()*H*.06,h,['var(--maple)','#b8321b','#d9633a'][i%3])}
+ const bx=narrow?[.22,.52,.82]:[.52,.7,.88];
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#sk)"/>
+ ${narrow?'':`<circle cx="${W*.8}" cy="${H*.2}" r="${Math.min(W,H)*.06}" fill="var(--lamp)" opacity=".85"/>`}
+ ${hills(wl-H*.2,H*.16,5,'var(--hill1)')}${hills(wl-H*.1,H*.12,7,'var(--hill2)')}${t}${hills(wl-H*.02,H*.05,9,'var(--hill3)')}
+ <rect y="${wl}" width="${W}" height="${H-wl}" fill="url(#wa)"/>
+ ${Array.from({length:14},()=>{const y=wl+8+r()*(H-wl-10),x=r()*W;return`<path d="M${x} ${y} h${20+r()*60}" stroke="#fff" stroke-width="1.5" opacity=".14"/>`}).join('')}
+ ${P.map((p,i)=>boat(W*bx[i],wl+(H-wl)*.32,narrow?.8:1.05,p.n,W>=420)).join('')}</svg>`};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body></html>
